@@ -337,7 +337,7 @@ class Session:
         if task.recording is None:
             return task.in_project(argv), None, outdir
         run = run_given(argv) or 1 + sum(b.task == task.key for b in before)     # the task's run, else its n-th
-        return (task.in_project(argv), task.recording.argv({**params, **context, "task": task.key, "run": run}),
+        return (task.in_project(argv), task.recording.argv({**params, **context, "task": "".join(c for c in task.key if c.isalnum()), "run": run}),
                 outdir)
 
     def queue(self, index: int):

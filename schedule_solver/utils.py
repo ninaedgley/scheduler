@@ -55,6 +55,10 @@ def get_task_durations_and_budgets(retained_levels, task_options, task_prioritie
         else:
             if base == "MEG-WCS":
                 task_individual_durations[k] = 8*60
+            elif base == "MEG-VCS":    # run-duration 420 s + lead-in/out, score, instructions
+                task_individual_durations[k] = 462
+            elif base == "MEG-ARC":    # estimate before the run files lost iti_jitter: measure it
+                task_individual_durations[k] = 400
             else:    
                 task_individual_durations[k] = int(task_dict[base].duration_s)
 

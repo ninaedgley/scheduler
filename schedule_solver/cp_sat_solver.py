@@ -21,7 +21,7 @@ if __name__ == "__main__":
     calibration_spacing = 20*60 - cal_slot                      # end of a slot to the start of the next
     TYPE = "MEG"
     writeout = True
-    writePath = str(Path("~/Projects/scheduler/templates/neurospin").expanduser()) + "/"
+    writePath = str(Path("~/DBP/scheduler/templates/neurospin").expanduser()) + "/"
 
     if TYPE == "MRI":
         mri_task_target_budget, mri_task_individual_durations, mri_task_types = get_task_durations_and_budgets(retained_levels, task_options_mri, mri_task_priorities, mri_task_n_repetitions, games_allowed_durations,tasks_mri_dict)
