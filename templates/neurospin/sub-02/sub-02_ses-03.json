@@ -1,0 +1,330 @@
+{
+ "total_s": 7093.0,
+ "timeline_mode": "TOTAL_RECORDING_TIME",
+ "strict": true,
+ "rig": "examples/rigs/laptop.json",
+ "runs": [
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_retinotopy",
+   "duration_s": 155.0,
+   "parameters": {
+    "arrows": false,
+    "audio": false,
+    "autostart": false,
+    "button-device": "",
+    "fullfield": false,
+    "go-screen": true,
+    "habituation": 20,
+    "max-ecc": 8.4,
+    "p": 467,
+    "rig": "",
+    "seed": 1,
+    "shift": 0,
+    "sound-gap-max": 12.0,
+    "sound-gap-min": 8.0,
+    "trials": 0,
+    "verify": false,
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_baba_auto",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "all-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": true,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "mtb_set_a",
+   "duration_s": 584.0,
+   "parameters": {
+    "order": "2",
+    "run": "04",
+    "no_ttl": false,
+    "rig": "session rig",
+    "controls": "mtb-GMPD3"
+   }
+  },
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_eye_movements",
+   "duration_s": 360.0,
+   "parameters": {
+    "autostart": false,
+    "blocks": "saccades,lines,circles,sines",
+    "bridge": "127.0.0.1:5010",
+    "button-device": "",
+    "circle-cycles": 2,
+    "edf": "em<SUBJECT>.edf",
+    "eyelink-record": false,
+    "fix-cross": true,
+    "go-screen": true,
+    "lines-repeats": 1,
+    "pause-ms": 3000,
+    "pursuit-amplitude-deg": 0.0,
+    "pursuit-fix-ms": 500,
+    "pursuit-hold-ms": 200,
+    "pursuit-speed-deg": 10.0,
+    "rig": "",
+    "sacc-dwell-max-ms": 1500,
+    "sacc-dwell-min-ms": 1000,
+    "sacc-grid-scale": 0.7,
+    "sacc-passes": 3,
+    "seed": 1,
+    "sine-cycles": 4,
+    "sine-freq-hz": 0.25,
+    "tracker-host": ""
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_aigamestore",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "game7-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": false,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  },
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_retinotopy",
+   "duration_s": 155.0,
+   "parameters": {
+    "arrows": true,
+    "audio": true,
+    "autostart": false,
+    "button-device": "",
+    "fullfield": false,
+    "go-screen": true,
+    "habituation": 20,
+    "max-ecc": 8.4,
+    "p": 467,
+    "rig": "",
+    "seed": 1,
+    "shift": 0,
+    "sound-gap-max": 12.0,
+    "sound-gap-min": 8.0,
+    "trials": 0,
+    "verify": false,
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_rushhour",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "all-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": true,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  },
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_freeviewing",
+   "duration_s": 130.0,
+   "parameters": {
+    "autostart": false,
+    "button-device": "",
+    "display-time": "10s",
+    "fade": "200ms",
+    "go-screen": true,
+    "isi": "2s",
+    "pictures": "stimuli/paintings",
+    "rig": "",
+    "select": "17-24",
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_button_press",
+   "duration_s": 145.0,
+   "parameters": {
+    "autostart": false,
+    "button-device": "",
+    "cross": false,
+    "cued": false,
+    "dot": false,
+    "duration": 120.0,
+    "go-screen": true,
+    "rig": "",
+    "seed": 1,
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_rushhour",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "all-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": true,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  },
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_retinotopy",
+   "duration_s": 155.0,
+   "parameters": {
+    "arrows": true,
+    "audio": true,
+    "autostart": false,
+    "button-device": "",
+    "fullfield": false,
+    "go-screen": true,
+    "habituation": 20,
+    "max-ecc": 8.4,
+    "p": 467,
+    "rig": "",
+    "seed": 1,
+    "shift": 0,
+    "sound-gap-max": 12.0,
+    "sound-gap-min": 8.0,
+    "trials": 0,
+    "verify": false,
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_aigamestore",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "game7-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": true,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "mtb_set_a",
+   "duration_s": 584.0,
+   "parameters": {
+    "order": "2",
+    "run": "05",
+    "no_ttl": false,
+    "rig": "session rig",
+    "controls": "mtb-GMPD3"
+   }
+  },
+  {
+   "category": "EYETRACKER_CALIBRATION",
+   "task": "eyetrack_calibration_meg",
+   "duration_s": 180.0,
+   "parameters": {
+    "run": "next",
+    "photodiode": true,
+    "screen": 1
+   }
+  },
+  {
+   "category": "LOCALIZER_MEG",
+   "task": "meg_button_press",
+   "duration_s": 145.0,
+   "parameters": {
+    "autostart": false,
+    "button-device": "",
+    "cross": false,
+    "cued": false,
+    "dot": false,
+    "duration": 120.0,
+    "go-screen": true,
+    "rig": "",
+    "seed": 1,
+    "wait-trigger": false
+   }
+  },
+  {
+   "category": "VIDEO_GAME",
+   "task": "fmrigym_baba_auto",
+   "duration_s": 600.0,
+   "parameters": {
+    "curriculum": "all-GMPD3-ABXY-nav",
+    "rig": "session rig",
+    "play_to_end": false,
+    "loop": false,
+    "resume": true,
+    "dummy_trigger": false,
+    "skip_load_games": false
+   }
+  }
+ ]
+}
