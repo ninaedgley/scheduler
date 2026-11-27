@@ -62,7 +62,7 @@ def best_order(blocks, dur, session_budget, task_type, pairs, firsts, n, S, K, r
         m.add(sum(z[p, a] for p in P) == blocks[a])              # (H2) all placed
         for p in P[:-1]:
             m.add_bool_or([~z[p, a], ~z[p + 1, a]])              # (H3) no repeat
-    m.add(sum(e.values()) <= K - 1)                              # (H4) CAL budget
+    m.add(sum(e.values()) == K - 1)                              # (H4) exactly K calibrations per session
  
     m.add(L[0] == D[0])                                          # (d) window length
     for p in P[1:]:
@@ -109,7 +109,7 @@ def best_order(blocks, dur, session_budget, task_type, pairs, firsts, n, S, K, r
     return seq
  
  
-def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[str,int], tasks_priorities: dict[str, int], task_type: dict[str,Category], n_sessions: int=6, time_budget_per_session: int=105*60, n_calib_per_session: int=5, calib_time_spacing:int=20*60, calib_duration: int=2*60, mandatory_min_repetitions_per_session: dict[str,int]={}, is_mri: bool=False, fmap_duration: int=30, exempt_from_fmap: list[str]|None=None, seed=0):
+def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[str,int], tasks_priorities: dict[str, int], task_type: dict[str,Category], n_sessions: int=6, time_budget_per_session: int=105*60, n_calib_per_session: int=5, calib_time_spacing:int=20*60, calib_duration: int=2*60, mandatory_min_repetitions_per_session: dict[str,int]={}, is_mri: bool=False, fmap_duration: int=30, exempt_from_fmap: list[str]|None=None, seed=0, pinned: dict[int, dict[str, int]] | None = None):
     """
     Given task and session specifications, design a schedule to best satisfy all constraints.
  
@@ -151,6 +151,8 @@ def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[
         fmap_duration (int, optional): the duration, in seconds, of a single fieldmap block. Defaults to 30.
         exempt_from_fmap (list[str] | None, optional): a list of task keys for which a fieldmap block should NOT BE added. Defaults to None.
         seed (int, optional): Random seed to use. Defaults to 0.
+        pinned (dict[int, dict[str,int]], optional): blocks that must be in a given session, by session
+            number (from 1): {1: {'MEG-WCS': 1}}. Counted in tasks_repetitions. Defaults to None.
  
     Returns:
         sessions (list[tuple[list[str], int]]): per session, the sequence ("CAL" = calibration,
@@ -158,6 +160,7 @@ def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[
         remaining (dict[str,int]): blocks left unscheduled after n_sessions, per task.
     """
     rng = random.Random(seed)
+    pinned = pinned or {}
     exempt = set(exempt_from_fmap or [])
     has_fmap = lambda a: is_mri and a not in exempt
     dur = {a: d + fmap_duration * has_fmap(a)             # (c) a block includes its fieldmap
@@ -183,7 +186,9 @@ def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[
     while len(sessions) < n_sessions and any(used[a] < n[a] for a in n):
         blocks = Counter()
         later = n_sessions - len(sessions) - 1                 # sessions after this one
-        left = lambda a: n[a] - used[a] - blocks[a] - must.get(a, 0) * later
+        now = len(sessions) + 1                                # this session's number
+        pin_later = lambda a: sum(p.get(a, 0) for k, p in pinned.items() if k > now)
+        left = lambda a: n[a] - used[a] - blocks[a] - must.get(a, 0) * later - pin_later(a)
         free = lambda: B - sum(dur[a] * k for a, k in blocks.items())
         fair = lambda pool: sorted((a for a in pool if left(a) >= 2 and a not in must),
                                    key=lambda a: ((used[a] + blocks[a]) / n[a], -prio[a], rng.random()))
@@ -204,7 +209,8 @@ def schedule(tasks_individual_durations: dict[str,int], tasks_repetitions: dict[
                   "dropping the >= 2 games rule.")
             warned = True
         seeds += [a for a in fair(n) if a not in seeds][:2 - len(seeds)]
-        if not add(Counter(must) + Counter({a: 2 for a in seeds})) and not add(Counter(must)):
+        fixed = Counter(must) + Counter(pinned.get(now, {}))   # mandatory + pinned to this session
+        if not add(fixed + Counter({a: 2 for a in seeds})) and not add(fixed):
             raise ValueError("The mandatory blocks don't fit in one session.")
  
         # 2. Fill by fair queueing: category progress, then own-queue progress, then

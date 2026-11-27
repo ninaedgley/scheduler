@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import dataclass, field
  
 from model.tasks import Task, Category
@@ -221,3 +222,64 @@ def export_task_sequence(task_sequences, folder, subject):
     for ses, runs in enumerate(task_sequences, 1):
         print(export(runs, Path(folder) / f"{subject}_ses-{ses:02d}", subject, ses))
  
+
+# ======================= NeuroSpin additions =======================
+def parse_options(variant: str) -> dict:
+    """'-audio=false -arrows=false' -> {'audio': False, 'arrows': False}; '-(defaults)' or '' -> {}."""
+    params = {}
+    for word in variant.split():
+        name, sep, value = word.lstrip("-").partition("=")
+        if not sep:
+            continue
+        params[name] = {"true": True, "false": False}.get(value, int(value) if value.isdigit() else value)
+    return params
+
+
+def schedule_to_tasks_neurospin(sessions, task_dict, calib_label, calib_s, games_allowed_durations,
+                                game_params, post_calibration, post_calibration_s, freeviewing_chunks,
+                                durations=None):
+    """As schedule_to_tasks, with:
+    - every calibration lasting calib_s and followed by the next block of post_calibration
+      (the list restarts each session), freeviewing taking the next chunk of paintings (-select);
+    - an option written in a key ("-audio=false -arrows=false") passed to the program;
+    - a task with runs (MTB, ARC...) given explicit run numbers that continue across sessions
+      (run "next" would restart at 1 in each session), skipping a practice run 0;
+    - a game's fmri-play switches from game_params, and resume on from its second block on;
+    - every other block planned for the duration the solver used (durations, by key), not the
+      task's own default (MEG-WCS has none: 2 min)."""
+    runs_done, games_done, chunks = Counter(), Counter(), iter(freeviewing_chunks)
+
+    def make(key):
+        base, variant = parse_key(key)
+        task = task_dict[base]
+        if "curriculum" in task.params:                       # a game
+            params = {"curriculum": variant.removeprefix("-"), **game_params.get(key, {})}
+            if games_done[key]:
+                params["resume"] = True
+            games_done[key] += 1
+            return Run(task, params, games_allowed_durations[base], variant)
+        params = parse_options(variant)
+        duration = post_calibration_s.get(base) or (durations or {}).get(key)
+        choices = task.params.get("run")
+        if isinstance(choices, tuple):                         # explicit run number, across sessions
+            numbered = [c for c in choices[1:] if str(c).strip("0") != ""]
+            params["run"] = numbered[runs_done[base] % len(numbered)]
+            runs_done[base] += 1
+        if base == "MEG-freeviewing":
+            params["select"] = next(chunks)
+        return Run(task, params, duration, variant)
+
+    out = []
+    for seq, _ in sessions:
+        runs, n_cal = [], 0
+        for key in seq:
+            if key == "fmap":
+                continue
+            if key == "CAL":
+                runs.append(Run(task_dict[calib_label], {}, calib_s))
+                runs.append(make(post_calibration[n_cal % len(post_calibration)]))
+                n_cal += 1
+            else:
+                runs.append(make(key))
+        out.append(runs)
+    return out
